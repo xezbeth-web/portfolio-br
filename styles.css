@@ -1529,3 +1529,41 @@ button {
     transition: none;
   }
 }
+
+.cta-contacts {
+  list-style: none;
+  margin: 1.1rem auto 1.3rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 2rem;
+}
+
+.cta-contacts li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.cta-contacts span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5f79ac;
+}
+
+.cta-contacts a {
+  color: #17315f;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid #9ab4e8;
+  overflow-wrap: anywhere;
+}
+
+.cta-contacts a:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}

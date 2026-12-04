@@ -128,7 +128,8 @@ if ('IntersectionObserver' in window) {
         if (entry.isIntersecting) entry.target.classList.add('visible');
       });
     },
-    { threshold: 0.15 }
+    // threshold 0: tall sections (Projects) can never show 15% of themselves in one viewport
+    { threshold: 0, rootMargin: '0px 0px -8% 0px' }
   );
 
   revealTargets.forEach(node => revealObserver.observe(node));
