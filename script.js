@@ -219,3 +219,79 @@ document.addEventListener('click', e => {
     document.querySelectorAll('.project-showcase.is-open').forEach(c => c.classList.remove('is-open'));
   }
 });
+
+
+// ── Rich project cards: hover preview + demo modal ─────────────
+const demoModal = document.getElementById('demo-modal');
+
+if (demoModal) {
+  const stage = demoModal.querySelector('.demo-modal__stage');
+  const titleEl = demoModal.querySelector('.demo-modal__title');
+  const closeBtn = demoModal.querySelector('.demo-modal__close');
+  let lastFocus = null;
+
+  const closeDemo = () => {
+    if (demoModal.hidden) return;
+    demoModal.hidden = true;
+    stage.innerHTML = '';
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  };
+
+  const openDemo = trigger => {
+    const { video, image, title } = trigger.dataset;
+    lastFocus = trigger;
+    titleEl.textContent = title || '';
+    stage.innerHTML = '';
+    if (video) {
+      const el = document.createElement('video');
+      el.src = video;
+      el.controls = true;
+      el.autoplay = true;
+      el.muted = true;
+      el.playsInline = true;
+      stage.appendChild(el);
+    } else if (image) {
+      const el = document.createElement('img');
+      el.src = image;
+      el.alt = `${title || 'Project'} screenshot`;
+      stage.appendChild(el);
+    }
+    demoModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  };
+
+  document.querySelectorAll('[data-video], [data-image]').forEach(trigger => {
+    trigger.addEventListener('click', e => {
+      e.stopPropagation();
+      openDemo(trigger);
+    });
+    trigger.addEventListener('keydown', e => {
+      if (trigger.tagName !== 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        openDemo(trigger);
+      }
+    });
+  });
+
+  closeBtn.addEventListener('click', closeDemo);
+  demoModal.addEventListener('click', e => {
+    if (e.target === demoModal) closeDemo();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeDemo();
+  });
+}
+
+// Play the card preview on hover (pointer devices only)
+if (window.matchMedia('(hover: hover)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.project-showcase--rich').forEach(card => {
+    const preview = card.querySelector('.project-media--video video');
+    if (!preview) return;
+    card.addEventListener('mouseenter', () => {
+      preview.play().catch(() => {});
+    });
+    card.addEventListener('mouseleave', () => preview.pause());
+  });
+}
